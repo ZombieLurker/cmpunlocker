@@ -60,7 +60,7 @@ PATCH_ORDER=(
     ecc-enable.patch
     ecc-fbpa-static.patch
     ecc-reporting.patch
-    unlock-p2p-v3-610.57.04.patch
+    unlock-p2p-v3-615.71.09.patch
     cmp-badblk.patch
 )
 PATCH_FILES=()
