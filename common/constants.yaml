@@ -154,3 +154,7 @@ unlocks:
   fb-geometry-80g:
     patch: fb-geometry-80g.patch
     registers: {}
+
+  bar1-128g:
+    patch: bar1-128g.patch
+    registers: {}

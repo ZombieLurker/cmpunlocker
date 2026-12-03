@@ -63,6 +63,7 @@ PATCH_ORDER=(
     unlock-p2p-v3-615.71.09.patch
     cmp-badblk.patch
     fb-geometry-80g.patch
+    bar1-128g.patch
 )
 PATCH_FILES=()
 for name in "${PATCH_ORDER[@]}"; do

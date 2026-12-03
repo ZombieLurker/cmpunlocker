@@ -1,0 +1,23 @@
+# bar1-128g.patch (2026-12-02): CMP 170HX 8 GB/10 GB BAR1 resize ladder up to 128 GB instead of 64 GB.
+# XVE 0x88DCC low field = number of ReBAR sizes above 64 MB (0xA = 64 GB, 0xB = 128 GB; cap 0x003ffc00).
+# An 80 GiB card needs BAR1 > VRAM for static BAR1, which BAR1 P2P needs. Apply after bar1-resize-unlock.patch.
+--- a/kernel-open/nvidia/nv-pci.c
++++ b/kernel-open/nvidia/nv-pci.c
+@@ -513,7 +513,7 @@
+         cya, cfg, cap);
+ 
+     writel(0x30,         pcfg + 0x724);
+-    writel(0x8000000A,   pcfg + 0xDCC);
++    writel(0x8000000B,   pcfg + 0xDCC);  /* 128 GB BAR1 so static BAR1 maps 80 GiB */
+ 
+     cya = readl(pcfg + 0x724);
+     cfg = readl(pcfg + 0xDCC);
+@@ -526,7 +526,7 @@
+ 
+     NVreg_EnableResizableBar = 1;
+     nv_printf(NV_DBG_ERRORS,
+-        "NVRM: CMP BAR1: resize enabled, will attempt up to 64 GB\n");
++        "NVRM: CMP BAR1: resize enabled, will attempt up to 128 GB\n");
+ #endif
+ }
+ 
