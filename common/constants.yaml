@@ -150,3 +150,7 @@ unlocks:
   cmp-badblk:
     patch: cmp-badblk.patch
     registers: {}
+
+  fb-geometry-80g:
+    patch: fb-geometry-80g.patch
+    registers: {}
